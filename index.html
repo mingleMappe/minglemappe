@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mingle.mappe — Collaborazioni</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e8e8e8;
+    --gray-500: #888;
+    --accent: #C84B31;
+    --accent-light: #fff0ec;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    padding: 24px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .logo img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #000;
+  }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: white; }
+
+  /* HERO */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 100px 40px 80px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200, 75, 49, 0.15);
+    color: #e8836a;
+    border: 1px solid rgba(200,75,49,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .cta-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .cta-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* STATS */
+  .stats {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: white;
+  }
+  .stat-number span { color: var(--accent); }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  section h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  section > p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.55);
+    max-width: 700px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    white-space: normal;
+  }
+
+  /* AUDIENCE */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .audience-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .audience-card .big {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .audience-card .big span { color: var(--accent); }
+  .audience-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* CASE STUDY */
+  .case-study {
+    background: rgba(200, 75, 49, 0.08);
+    border: 1px solid rgba(200,75,49,0.2);
+    border-radius: 20px;
+    padding: 48px;
+    margin-top: 0;
+  }
+  .case-study .views {
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .case-study h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .case-study p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* PACKAGES */
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .package {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: border-color 0.2s;
+  }
+  .package:hover { border-color: rgba(200,75,49,0.4); }
+  .package.featured {
+    background: rgba(200,75,49,0.08);
+    border-color: rgba(200,75,49,0.3);
+  }
+  .package-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .package h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .package .price {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .package .price-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 24px;
+  }
+  .package ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .package ul li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .package ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* FORM */
+  .form-section {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .form-section section { padding: 80px 40px; display: flex; justify-content: center; }
+  .form-wrap {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 48px;
+    max-width: 620px;
+    width: 100%;
+  }
+  .form-wrap h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .form-wrap > p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 36px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.2px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 40px 14px 16px;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' opacity='0.5' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+  }
+  .form-group select option { background: #1a1a1a; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+  .form-submit:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .social-links { display: flex; gap: 20px; }
+  .social-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .social-links a:hover { color: white; }
+
+  @media (max-width: 680px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .audience-grid { grid-template-columns: 1fr; }
+    .packages { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 20px; }
+    .hero { padding: 60px 20px; }
+    .hero h1 { font-size: 26px; }
+    section h2 { font-size: 22px; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <img src="data:image/jpeg;base64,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" alt="mingle.mappe logo">
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇮🇹 Il territorio italiano raccontato con i dati</div>
+  <h1>L'Italia da scoprire, <em>provincia per provincia</em></h1>
+  <p>Video mappe che raccontano eccellenze, economia e cultura locale. Un pubblico adulto, curioso, con forte identità territoriale.</p>
+  <button onclick="document.getElementById('collabora').scrollIntoView({behavior:'smooth'})" class="cta-primary" style="border:none;cursor:pointer;font-family:inherit;">Porta il tuo brand nei nostri video</button>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div>
+    <div class="stat-number">45<span>k+</span></div>
+    <div class="stat-label">Follower totali<br>Instagram e TikTok</div>
+  </div>
+  <div>
+    <div class="stat-number">2<span>M+</span></div>
+    <div class="stat-label">Visualizzazioni totali<br>su tutti i canali</div>
+  </div>
+  <div>
+    <div class="stat-number">80<span>%</span></div>
+    <div class="stat-label">Pubblico 35+ anni<br>potere d'acquisto</div>
+  </div>
+  <div>
+    <div class="stat-number">70<span>+</span></div>
+    <div class="stat-label">Video pubblicati<br>in 6 mesi</div>
+  </div>
+</div>
+
+<!-- AUDIENCE -->
+<section>
+  <div class="section-label">Il pubblico</div>
+  <h2>Chi ti guarda davvero</h2>
+  <p>Non follower generici — persone con un legame emotivo profondo con il territorio italiano. Esattamente il cliente dei tuoi prodotti.</p>
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="big">45<span>%</span></div>
+      <p>del pubblico ha tra 45 e 64 anni. Imprenditori, professionisti, appassionati del territorio.</p>
+    </div>
+    <div class="audience-card">
+      <div class="big">🇮🇹</div>
+      <p>Pubblico prevalentemente italiano, con forte identità regionale e orgoglio territoriale.</p>
+    </div>
+    <div class="audience-card">
+      <div class="big">2<span>x</span></div>
+      <p>canali attivi — Instagram e TikTok. Ogni video raggiunge due audience distinte simultaneamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section>
+  <div class="section-label">Come collaborare</div>
+  <h2>Tre modi per essere nei nostri video</h2>
+  <p>Selezioniamo i partner con cura. Solo brand e prodotti coerenti con il territorio che raccontiamo.</p>
+  <div class="packages">
+    <div class="package">
+      <div class="package-tag">Formato 1</div>
+      <h3>Inclusion</h3>
+      <div class="price-note" style="margin-bottom: 24px; font-size: 14px; color: rgba(255,255,255,0.4);">Presenza nel video tematico della tua regione</div>
+      <ul>
+        <li>Menzione curata tra le eccellenze selezionate</li>
+        <li>Presenza visiva nella mappa animata</li>
+        <li>Tag sui canali social</li>
+      </ul>
+    </div>
+    <div class="package featured">
+      <div class="package-tag">Formato 2</div>
+      <h3>Video dedicato</h3>
+      <div class="price-note" style="margin-bottom: 24px; font-size: 14px; color: rgba(255,255,255,0.5);">Un video costruito intorno al tuo brand</div>
+      <ul>
+        <li>Narrazione costruita sul tuo prodotto e territorio</li>
+        <li>Script condiviso e approvato insieme</li>
+        <li>Distribuzione su Instagram e TikTok</li>
+        <li>Report di performance post-pubblicazione</li>
+      </ul>
+    </div>
+    <div class="package">
+      <div class="package-tag">Formato 3</div>
+      <h3>Partnership</h3>
+      <div class="price-note" style="margin-bottom: 24px; font-size: 14px; color: rgba(255,255,255,0.4);">Presenza continuativa su una serie tematica</div>
+      <ul>
+        <li>Accordo su più video nell'arco dell'anno</li>
+        <li>Esclusiva di categoria nella tua regione</li>
+        <li>Co-produzione dei contenuti</li>
+        <li>Report mensili dettagliati</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top: 32px; font-size: 15px; color: rgba(255,255,255,0.4); text-align: center;">Ogni collaborazione è costruita su misura — raccontaci il tuo progetto nel form qui sotto.</p>
+</section>
+
+<!-- FORM -->
+<div class="form-section" id="collabora">
+  <section>
+    <div class="form-wrap">
+      <h2>Iniziamo a parlare</h2>
+      <p>Raccontaci il tuo brand e la regione che ti rappresenta. Ti rispondiamo entro 48 ore.</p>
+      <form action="https://formspree.io/f/mqegddly" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome e cognome</label>
+            <input type="text" name="nome" placeholder="Mario Rossi" required>
+          </div>
+          <div class="form-group">
+            <label>Azienda</label>
+            <input type="text" name="azienda" placeholder="Cantina Rossi srl" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="mario@cantinarossi.it" required>
+        </div>
+        <div class="form-group">
+          <label>Regione di riferimento</label>
+          <select name="regione" required>
+            <option value="" disabled selected>Seleziona la regione</option>
+            <option>Sicilia</option>
+            <option>Campania</option>
+            <option>Veneto</option>
+            <option>Piemonte</option>
+            <option>Toscana</option>
+            <option>Lombardia</option>
+            <option>Emilia-Romagna</option>
+            <option>Sardegna</option>
+            <option>Puglia</option>
+            <option>Altra regione</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Raccontaci il tuo prodotto o brand</label>
+          <textarea name="messaggio" placeholder="Cosa produci, cosa ti rende unico nel tuo territorio..."></textarea>
+        </div>
+        <button class="form-submit" type="submit">Invia la richiesta →</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 mingle.mappe — Tutti i diritti riservati</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/mingle.mappe/" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@mingle.mappe?_r=1&_t=ZN-95Cw59gWYBa" target="_blank">TikTok</a>
+  </div>
+</footer>
+
+</body>
+</html>
